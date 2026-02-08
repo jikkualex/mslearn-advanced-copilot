@@ -59,6 +59,61 @@ Finally, verify the new endpoint is working by trying it out by going to the `/d
 
 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+# Quick start — Run the project locally
+
+Follow these steps to get the project running locally for development and testing.
+
+**Prerequisites:** Python 3.10+ and Git
+
+1. Create & activate a virtual environment
+
+    Unix / macOS:
+
+    ```sh
+    python -m venv .venv
+    source .venv/bin/activate
+    ```
+
+    Windows (PowerShell):
+
+    ```powershell
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    ```
+
+2. Install dependencies
+
+```sh
+pip install -r requirements.txt
+```
+
+3. Run the API (development)
+
+```sh
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+- The FastAPI application object is exposed as `main.app` in [main.py](main.py).
+- Open the interactive API docs at http://127.0.0.1:8000/docs
+
+4. Run tests
+
+```sh
+pytest -q
+```
+
+Optional: Development container / Docker
+
+- Use the provided devcontainer configuration: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) or [devcontainer.json](devcontainer.json).
+- Dockerfile(s): [Dockerfile](Dockerfile) and [.devcontainer/Dockerfile](.devcontainer/Dockerfile)
+
+Files of interest:
+- Application: [main.py](main.py) (`app` and routes)
+- Data: [weather.json](weather.json)
+- Tests: [test_main.py](test_main.py)
+- OpenAPI snapshot: [.well-known/openapi.json](.well-known/openapi.json)
+- Devcontainer: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) and [devcontainer.json](devcontainer.json)
+- Dockerfiles: [Dockerfile](Dockerfile), [.devcontainer/Dockerfile](.devcontainer/Dockerfile)
 
 
 # Legal Notices
